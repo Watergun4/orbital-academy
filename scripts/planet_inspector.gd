@@ -44,6 +44,7 @@ func _ready() -> void:
 	add_child(_voice)
 	_sfx = AudioStreamPlayer3D.new()
 	add_child(_sfx)
+	visible = false   # hidden until a planet is selected
 
 
 func _process(delta: float) -> void:
@@ -52,6 +53,7 @@ func _process(delta: float) -> void:
 
 
 func inspect(data: Dictionary) -> void:
+	visible = true
 	# Replace the old model with a big copy of the new planet
 	if _model:
 		_model.queue_free()
