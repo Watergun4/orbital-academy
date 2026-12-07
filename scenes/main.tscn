@@ -43,8 +43,9 @@ pose = &"aim"
 [node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/RightHand" unique_id=2024799782]
 mesh = SubResource("SphereMesh_j3qev")
 
-[node name="LaserPointer" type="Node3D" parent="XROrigin3D/RightHand" unique_id=1942556446]
+[node name="LaserPointer" type="Node3D" parent="XROrigin3D" unique_id=1942556446 node_paths=PackedStringArray("controller")]
 script = ExtResource("2_jyhfs")
+controller = NodePath("../RightHand")
 
 [node name="SolarSystem" type="Node3D" parent="." unique_id=1293186321 node_paths=PackedStringArray("inspector")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.8)
@@ -59,5 +60,5 @@ script = ExtResource("4_tbgi4")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -1)
 pixel_size = 0.0008
 text = "ORBITAL ACADEMY
-Point at a planet and pull the trigger to explore it"
+Point at a planet and pinch to explore it"
 font_size = 64
