@@ -20,6 +20,16 @@ func setup(planet_data: Dictionary) -> void:
 
 	if data.get("rings", false):
 		add_child(Planet.make_rings(radius))
+		
+	# Name floating above the planet, always facing the player
+	var label := Label3D.new()
+	label.text = data.name
+	label.pixel_size = 0.0004
+	label.font_size = 48
+	label.outline_size = 8
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.position = Vector3(0, radius + 0.02, 0)
+	add_child(label)
 
 	# Collision is a bit bigger than the planet so small planets are easier to hit
 	var shape := SphereShape3D.new()

@@ -44,5 +44,3 @@ mesh = SubResource("SphereMesh_j3qev")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.8)
 visible = false
 script = ExtResource("2_sugp2")
-system_scale = null
-time_speed = null

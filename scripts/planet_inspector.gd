@@ -67,7 +67,7 @@ func inspect(data: Dictionary) -> void:
 	tween.tween_property(_model, "scale", Vector3.ONE, 0.4) \
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
-	_label.text = _build_text(data)
+	_label.text = _build_text(data)   
 	_play(_sfx, SELECT_SOUND)
 	_play(_voice, VOICE_FOLDER + String(data.name).to_lower() + ".ogg")
 
