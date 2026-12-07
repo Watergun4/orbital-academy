@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://ci10qxsa04b3d"]
 
 [ext_resource type="Script" uid="uid://c01ab3yoa7tdu" path="res://scripts/start_xr.gd" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://dqndl07ywb83d" path="res://scripts/laser_pointer.gd" id="2_jyhfs"]
 [ext_resource type="Script" uid="uid://bwv7r65fjr8ml" path="res://scripts/solar_system.gd" id="2_sugp2"]
+[ext_resource type="Script" uid="uid://bpqhnb6vqpt5e" path="res://scripts/planet_inspector.gd" id="4_tbgi4"]
 
 [sub_resource type="Environment" id="Environment_fywmd"]
 
@@ -36,11 +38,27 @@ mesh = SubResource("SphereMesh_0p1vo")
 [node name="RightHand" type="XRController3D" parent="XROrigin3D" unique_id=725624089]
 visible = false
 tracker = &"right_hand"
+pose = &"aim"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/RightHand" unique_id=2024799782]
 mesh = SubResource("SphereMesh_j3qev")
 
-[node name="SolarSystem" type="Node3D" parent="." unique_id=1293186321]
+[node name="LaserPointer" type="Node3D" parent="XROrigin3D/RightHand" unique_id=1942556446]
+script = ExtResource("2_jyhfs")
+
+[node name="SolarSystem" type="Node3D" parent="." unique_id=1293186321 node_paths=PackedStringArray("inspector")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.8)
 visible = false
 script = ExtResource("2_sugp2")
+inspector = NodePath("../PlanetInspector")
+
+[node name="PlanetInspector" type="Node3D" parent="." unique_id=1679959582]
+transform = Transform3D(0.76604444, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, 0.76604444, 0.55, 1.3, -0.6)
+script = ExtResource("4_tbgi4")
+
+[node name="Title" type="Label3D" parent="." unique_id=804315069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -1)
+pixel_size = 0.0008
+text = "ORBITAL ACADEMY
+Point at a planet and pull the trigger to explore it"
+font_size = 64
