@@ -34,6 +34,7 @@ tracker = &"left_hand"
 mesh = SubResource("SphereMesh_0p1vo")
 
 [node name="RightHand" type="XRController3D" parent="XROrigin3D" unique_id=725624089]
+visible = false
 tracker = &"right_hand"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/RightHand" unique_id=2024799782]
@@ -41,4 +42,7 @@ mesh = SubResource("SphereMesh_j3qev")
 
 [node name="SolarSystem" type="Node3D" parent="." unique_id=1293186321]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.8)
+visible = false
 script = ExtResource("2_sugp2")
+system_scale = null
+time_speed = null
