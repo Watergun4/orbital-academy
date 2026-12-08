@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://dqndl07ywb83d" path="res://scripts/laser_pointer.gd" id="2_jyhfs"]
 [ext_resource type="Script" uid="uid://bwv7r65fjr8ml" path="res://scripts/solar_system.gd" id="2_sugp2"]
 [ext_resource type="Script" uid="uid://bpqhnb6vqpt5e" path="res://scripts/planet_inspector.gd" id="4_tbgi4"]
+[ext_resource type="AudioStream" uid="uid://7fg0hnm2wds2" path="res://assets/audio/space_ambience.ogg" id="5_tefeu"]
+[ext_resource type="Script" uid="uid://bw13fdsly7bu1" path="res://scripts/ambient_music.gd" id="6_o6xl0"]
 
 [sub_resource type="Environment" id="Environment_fywmd"]
 
@@ -62,3 +64,7 @@ pixel_size = 0.0008
 text = "ORBITAL ACADEMY
 Point at a planet and pinch to explore it"
 font_size = 64
+
+[node name="AmbientMusic" type="AudioStreamPlayer" parent="." unique_id=68674775]
+stream = ExtResource("5_tefeu")
+script = ExtResource("6_o6xl0")

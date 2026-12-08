@@ -5,7 +5,7 @@ extends Node3D
 
 const DISPLAY_RADIUS := 0.07
 const VOICE_FOLDER := "res://assets/audio/voice/"
-const SELECT_SOUND := "res://assets/audio/select.wav"
+const SELECT_SOUND := "res://assets/audio/select.ogg"
 
 var _model_holder: Node3D
 var _model: Node3D
