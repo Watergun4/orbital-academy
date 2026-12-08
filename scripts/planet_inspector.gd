@@ -58,7 +58,7 @@ func inspect(data: Dictionary) -> void:
 	if _model:
 		_model.queue_free()
 	_model = Node3D.new()
-	_model.add_child(Planet.make_sphere(DISPLAY_RADIUS, data.color, data.name == "Sun"))
+	_model.add_child(Planet.make_sphere(DISPLAY_RADIUS, data))
 	if data.get("rings", false):
 		_model.add_child(Planet.make_rings(DISPLAY_RADIUS))
 	_model_holder.add_child(_model)
@@ -76,7 +76,7 @@ func inspect(data: Dictionary) -> void:
 
 func _build_text(data: Dictionary) -> String:
 	var text: String = data.name + "\n"
-	text += (data.type + " planet" if data.has("type") else "Star") + "\n\n"
+	text += data.type + "\n\n"
 	for fact in data.facts:
 		text += "- " + fact + "\n"
 	return text

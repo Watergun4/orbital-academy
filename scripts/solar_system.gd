@@ -46,6 +46,9 @@ func _add_planet(data: Dictionary) -> void:
 	planet.position = Vector3(data.distance, 0, 0)
 	planet.selected.connect(_on_planet_selected)
 	pivot.add_child(planet)
+	
+	if data.name == "Earth":
+		_add_moon(planet)
 
 	add_child(_make_orbit_line(data.distance))
 
@@ -74,3 +77,19 @@ func _make_orbit_line(distance: float) -> MeshInstance3D:
 	line.mesh = mesh
 	line.material_override = material
 	return line
+
+func _add_moon(earth: Planet) -> void:
+	# The Moon's pivot sits on Earth, so it orbits Earth while Earth orbits the Sun.
+	# The Moon doesn't spin on its own, so the pivot keeps the same side facing Earth.
+	var pivot := Node3D.new()
+	pivot.name = "MoonPivot"
+	earth.add_child(pivot)
+
+	var moon := Planet.new()
+	moon.setup(PlanetData.MOON)
+	moon.position = Vector3(PlanetData.MOON.distance, 0, 0)
+	moon.selected.connect(_on_planet_selected)
+	pivot.add_child(moon)
+
+	pivots.append(pivot)
+	speeds.append(PlanetData.MOON.speed)
