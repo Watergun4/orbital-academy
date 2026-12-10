@@ -12,6 +12,8 @@ var _model: Node3D
 var _label: Label3D
 var _voice: AudioStreamPlayer3D
 var _sfx: AudioStreamPlayer3D
+var play_button: VRButton
+var current_planet_name: String = ""
 
 
 func _ready() -> void:
@@ -46,6 +48,13 @@ func _ready() -> void:
 	add_child(_sfx)
 	visible = false   # hidden until a planet is selected
 
+	play_button = VRButton.new()
+	play_button.name = "PlayMiniGameButton"
+	play_button.position = Vector3(0.0, -0.295, 0.005)
+	add_child(play_button)
+	play_button.setup("Play Mini-Game")
+	play_button.pressed.connect(_on_play_button_pressed)
+
 
 func _process(delta: float) -> void:
 	if _model:
@@ -54,6 +63,9 @@ func _process(delta: float) -> void:
 
 func inspect(data: Dictionary) -> void:
 	visible = true
+	current_planet_name = String(data.name)
+	play_button.set_text("Play " + current_planet_name + " Mini Game")
+
 	# Replace the old model with a big copy of the new planet
 	if _model:
 		_model.queue_free()
@@ -69,7 +81,7 @@ func inspect(data: Dictionary) -> void:
 	tween.tween_property(_model, "scale", Vector3.ONE, 0.4) \
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
-	_label.text = _build_text(data)   
+	_label.text = _build_text(data)
 	_play(_sfx, SELECT_SOUND)
 	_play(_voice, VOICE_FOLDER + String(data.name).to_lower() + ".ogg")
 
@@ -105,3 +117,11 @@ func _make_background() -> MeshInstance3D:
 	panel.material_override = material
 	panel.position = Vector3(0, -0.10, 0)
 	return panel
+
+
+func _on_play_button_pressed() -> void:
+	if current_planet_name.is_empty():
+		return
+	var manager := get_tree().get_first_node_in_group("minigame_manager")
+	if manager and manager.has_method("start_minigame"):
+		manager.start_minigame(current_planet_name)

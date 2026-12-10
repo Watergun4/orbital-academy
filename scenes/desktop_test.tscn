@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bwg3kwoxd1a4r" path="res://scripts/desktop_test.gd" id="1_el817"]
 [ext_resource type="Script" uid="uid://bwv7r65fjr8ml" path="res://scripts/solar_system.gd" id="2_w3rj4"]
 [ext_resource type="Script" uid="uid://bpqhnb6vqpt5e" path="res://scripts/planet_inspector.gd" id="3_abtm4"]
+[ext_resource type="Script" uid="uid://bli8eyydx2v5l" path="res://scripts/mini_game_manager.gd" id="4_w3rj4"]
 
 [node name="DesktopTest" type="Node3D" unique_id=1475893547]
 script = ExtResource("1_el817")
@@ -15,3 +16,6 @@ inspector = NodePath("../PlanetInspector")
 [node name="PlanetInspector" type="Node3D" parent="." unique_id=1457904785]
 transform = Transform3D(0.76604444, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, 0.76604444, 0.55, 1.3, -0.6)
 script = ExtResource("3_abtm4")
+
+[node name="MiniGameManager" type="Node3D" parent="." unique_id=649234497]
+script = ExtResource("4_w3rj4")
