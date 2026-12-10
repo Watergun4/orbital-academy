@@ -4,19 +4,22 @@ extends Node3D
 signal minigame_started(planet_name: String)
 signal minigame_ended(planet_name: String, score: int)
 
-# maps planet names to their mini game scripts
+# Maps planet names to their mini game scripts
 const MINIGAME_SCRIPTS := {
-	"Neptune": "res://scripts/minigame_neptune.gd",
+	"Moon": "res://scripts/minigame_moon.gd",
 }
 
-# distance in front of the player (matches VR and desktop camera)
+# Distance in front of the player (matches VR and desktop camera)
 @export var spawn_offset := Vector3(0.0, 1.35, -1.1)
 
 var active_game: Node3D = null
 var active_planet: String = ""
+var _saved_collision_layers: Dictionary = {}
+
 
 func _ready() -> void:
 	add_to_group("minigame_manager")
+
 
 func start_minigame(planet_name: String) -> void:
 	if active_game != null:
@@ -42,8 +45,10 @@ func start_minigame(planet_name: String) -> void:
 	if active_game.has_signal("game_finished"):
 		active_game.connect("game_finished", _on_game_finished)
 
+	_set_background_active(false)
 	minigame_started.emit(planet_name)
 	print("[MiniGameManager] Started mini-game for: ", planet_name)
+
 
 func close_minigame() -> void:
 	if active_game != null:
@@ -51,7 +56,9 @@ func close_minigame() -> void:
 		active_game.queue_free()
 		active_game = null
 		active_planet = ""
+		_set_background_active(true)
 		minigame_ended.emit(finished_planet, 0)
+
 
 func _on_game_finished(score: int) -> void:
 	var finished_planet := active_planet
@@ -59,4 +66,34 @@ func _on_game_finished(score: int) -> void:
 		active_game.queue_free()
 		active_game = null
 		active_planet = ""
+	_set_background_active(true)
 	minigame_ended.emit(finished_planet, score)
+
+
+func _set_background_active(active: bool) -> void:
+	var scene_root := get_parent()
+	if scene_root == null:
+		return
+
+	for node_name in ["SolarSystem", "PlanetInspector"]:
+		var target := scene_root.find_child(node_name, true, false)
+		if target:
+			if target is Node3D:
+				target.visible = active
+			_toggle_area_collisions(target, active)
+
+	if active:
+		_saved_collision_layers.clear()
+
+
+func _toggle_area_collisions(node: Node, active: bool) -> void:
+	if node is Area3D:
+		var area := node as Area3D
+		if not active:
+			_saved_collision_layers[area] = area.collision_layer
+			area.collision_layer = 0
+		elif _saved_collision_layers.has(area):
+			area.collision_layer = _saved_collision_layers[area]
+
+	for child in node.get_children():
+		_toggle_area_collisions(child, active)
