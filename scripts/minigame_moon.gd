@@ -44,6 +44,7 @@ func _build() -> void:
 	q.size = Vector2(0.68, 0.58)
 	bg.mesh = q
 	bg.material_override = _mat(Color(0.04, 0.05, 0.11, 0.85), true)
+	bg.material_override.render_priority = -1
 	bg.position = Vector3(0, -0.02, -0.18)
 	add_child(bg)
 
