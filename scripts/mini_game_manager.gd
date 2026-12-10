@@ -13,6 +13,7 @@ const MINIGAME_SCRIPTS := {
 	"Saturn": "res://scripts/minigame_saturn.gd",
 	"Mars": "res://scripts/mars_game.gd",
 	"Jupiter": "res://scripts/jupiter_game.gd",
+	"Mercury": "res://scripts/mercury_game.gd",
 }
 
 # Distance in front of the player (matches VR and desktop camera)
