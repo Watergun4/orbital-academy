@@ -80,7 +80,7 @@ func _set_background_active(active: bool) -> void:
 	if scene_root == null:
 		return
 
-	for node_name in ["SolarSystem", "PlanetInspector"]:
+	for node_name in ["SolarSystem", "PlanetInspector","Title"]:
 		var target := scene_root.find_child(node_name, true, false)
 		if target:
 			if target is Node3D:
