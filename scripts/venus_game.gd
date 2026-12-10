@@ -6,40 +6,41 @@ extends Node3D
 
 signal game_finished(score: int)
 
-var score := 0
-var guessed := false
+var score := 0 # marks whether they got the answer correct or not
+var guessed := false #has player guessed yet? starts as no
 var clouds := 0
 
-var text: Label3D
-var mercury_bar: MeshInstance3D
-var venus_bar: MeshInstance3D
-var mercury_temp: Label3D
-var venus_temp: Label3D
+var text: Label3D #instructions at the top
+var mercury_bar: MeshInstance3D #bar for the temperature
+var venus_bar: MeshInstance3D #bar for temperature
+var mercury_temp: Label3D #text for temperature
+var venus_temp: Label3D #text for temperature
 var cloud_material: StandardMaterial3D
 var cloud_button: VRButton
 
 
 func _ready() -> void:
-	text = make_label("Which planet is hotter?\nPoint at Mercury or Venus and pinch to guess.", Vector3(0, 0.33, 0))
+	text = make_label("Which planet is hotter?\nPoint at Mercury or Venus and pinch to guess.", Vector3(0, 0.33, 0)) #text above at 33cm up
 
 	# The Sun on the left, lighting the planets
-	var sun := Planet.make_sphere(0.06, PlanetData.SUN)
-	sun.position = Vector3(-0.5, 0, 0)
-	add_child(sun)
-	var light := OmniLight3D.new()
+	var sun := Planet.make_sphere(0.06, PlanetData.SUN) # creates sun using ardas code 
+	sun.position = Vector3(-0.5, 0, 0) #puts it to left of (0,0,0)
+	add_child(sun) #adds to the game
+	#creates light at same position as sun
+	var light := OmniLight3D.new() 
 	light.position = Vector3(-0.5, 0, 0)
 	light.omni_range = 2.0
 	light.light_energy = 2.0
-	add_child(light)
+	add_child(light) #adds to game
 
-	# Mercury and Venus (PLANETS[0] and PLANETS[1]), made 3x bigger so they're easy to see
+	# Mercury and Venus (PLANETS[0] and PLANETS[1]), made 3x bigger so they're easy to see. Made using ardas code, and helper below
 	make_planet(PlanetData.PLANETS[0], Vector3(-0.2, 0, 0))
 	make_planet(PlanetData.PLANETS[1], Vector3(0.2, 0, 0))
 
 	# A see-through cloud around Venus, invisible at the start
 	cloud_material = StandardMaterial3D.new()
 	cloud_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	cloud_material.albedo_color = Color(1, 0.9, 0.6, 0)
+	cloud_material.albedo_color = Color(1, 0.9, 0.6, 0) #initially invisible but also pale yellow
 	var cloud_mesh := SphereMesh.new()
 	cloud_mesh.radius = 0.08
 	cloud_mesh.height = 0.16
@@ -47,23 +48,27 @@ func _ready() -> void:
 	cloud.mesh = cloud_mesh
 	cloud.material_override = cloud_material
 	cloud.position = Vector3(0.2, 0, 0)
-	add_child(cloud)
+	add_child(cloud) # adds the sphere to the game
 
 	# A temperature bar and number under each planet
-	mercury_bar = make_bar(Vector3(-0.2, -0.12, 0))
-	venus_bar = make_bar(Vector3(0.2, -0.12, 0))
-	mercury_temp = make_label("? °C", Vector3(-0.2, -0.16, 0))
+	mercury_bar = make_bar(Vector3(-0.2, -0.12, 0)) #position under mercury passed to helper
+	venus_bar = make_bar(Vector3(0.2, -0.12, 0)) #position under venus passed to helper
+	mercury_temp = make_label("? °C", Vector3(-0.2, -0.16, 0))  # position under ^bars and initially ? as user must guess first
 	venus_temp = make_label("? °C", Vector3(0.2, -0.16, 0))
 
-
+#called when user selects a planet(makes a guess)
 func on_guess(planet: Planet) -> void:
 	if guessed:
 		return
 	guessed = true
-	if planet.data.name == "Venus":
+	var feedback := ""
+	if planet.data.name == "Venus": #if they guessed venus they were correct
 		score = 1
+		feedback = "You picked Venus! Lets see if you're right.\n\n"
+	else:
+		feedback = "You picked Mercury! Lets see if you're right.\n\n"
 
-	text.text = "Mercury is closest to the Sun. It gets to 430 °C.\nVenus is further away and gets less sunlight, so it should be cooler... right?\nBut the real Venus is covered in thick clouds and air made of carbon dioxide.\nAdd them and see what they do!"
+	text.text = feedback + "Mercury is closest to the Sun. It gets to 430 °C.\nVenus is further away and gets less sunlight, so it should be cooler... right?\nBut the real Venus is covered in thick clouds and air made of carbon dioxide.\nAdd them and see what they do!"
 	set_temp(mercury_bar, mercury_temp, 430)
 	set_temp(venus_bar, venus_temp, 190)
 
@@ -83,13 +88,18 @@ func on_add_clouds() -> void:
 		text.text = "Step 2: The warm ground gives off heat.\nBut the carbon dioxide stops that heat escaping into space."
 	else:
 		set_temp(venus_bar, venus_temp, 465)
-		text.text = "Step 3: The heat is trapped and keeps building up,\nlike a car in the sun with the windows shut.\n\nVenus is now about 465 °C - hotter than Mercury!\nThis is called the greenhouse effect. Mercury has almost no air,\nso its heat escapes, while Venus keeps all of its heat in.\nEarth has a greenhouse effect too, but a gentle one - it keeps us warm."
+		var result := ""
+		if score == 1:
+			result ="You were correct, Venus is the hottest planet.\n\n"
+		else:
+			result ="Venus is hotter than Mercury.\n\n"
+		text.text = result + "Step 3: The heat is trapped and keeps building up,\nlike a car in the sun with the windows shut.\n\nVenus is now about 465 °C - hotter than Mercury!\nThis is called the greenhouse effect. Mercury has almost no air,\nso its heat escapes, while Venus keeps all of its heat in.\nEarth has a greenhouse effect too, but a gentle one - it keeps us warm."
 		cloud_button.queue_free()
 		var done_button := make_button("Done", Vector3(0, -0.24, 0.02))
 		done_button.pressed.connect(func(): game_finished.emit(score))
 
 
-# --- Helpers that build things ---
+# Helpers that build things
 
 func make_planet(data: Dictionary, pos: Vector3) -> void:
 	var holder := Node3D.new()   # Planet changes its own scale on hover, so we scale a holder
