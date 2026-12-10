@@ -8,7 +8,11 @@ signal minigame_ended(planet_name: String, score: int)
 const MINIGAME_SCRIPTS := {
 	"Moon": "res://scripts/minigame_moon.gd",
 	"Venus": "res://scripts/venus_game.gd",
+<<<<<<< HEAD
 	"Earth": "res://scripts/earth_game.gd",
+=======
+	"Sun": "res://scripts/minigame_sun.gd",
+>>>>>>> e59591f9a88968d2431cee34c7391da98182bedf
 }
 
 # Distance in front of the player (matches VR and desktop camera)
