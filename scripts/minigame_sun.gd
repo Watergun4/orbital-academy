@@ -20,12 +20,12 @@ var _fused := 0
 var _angle := 0.0
 var _done := false
 
-
+# Set scene and show instruction
 func _ready() -> void:
 	_build()
 	_sync(false)
 
-
+# Spin and pulse the sun, move H atoms in circle
 func _process(delta: float) -> void:
 	_sun.rotate_y(delta * 0.45)
 
@@ -41,6 +41,7 @@ func _process(delta: float) -> void:
 
 
 func _build() -> void:
+	# Background panel, sun model and glow, light
 	var bg := MeshInstance3D.new()
 	var q := QuadMesh.new()
 	q.size = Vector2(0.88, 0.56)
@@ -63,6 +64,7 @@ func _build() -> void:
 	_light.omni_range = 2.5
 	add_child(_light)
 
+	# Make clickable hydrogen atoms
 	for i in 4:
 		var atom := _btn("H", SUN_POS, Vector2(0.06, 0.06), _hit_atom.bind(i), Color(0, 0, 0, 0))
 		for c in atom.get_children():
@@ -73,6 +75,7 @@ func _build() -> void:
 		atom.add_child(_sphere(0.02, _mat(Color(0.28, 0.82, 1.0))))
 		_atoms.append(atom)
 
+	# Labels and buttons
 	_title = _label(Vector3(0.21, 0.15, -0.15), 38, 0.00055, 700)
 	_lesson = _label(Vector3(0.21, 0.02, -0.15), 29, 0.00049, 760, Color(0.84, 0.90, 1.0))
 	_status = _label(Vector3(0.21, -0.11, -0.15), 30, 0.00051, 740, Color(1.0, 0.88, 0.45))
@@ -81,7 +84,7 @@ func _build() -> void:
 	_action_btn = _btn("Reset Core", Vector3(0.21, -0.20, -0.14), Vector2(0.24, 0.052), _action, Color(0.25, 0.28, 0.38, 0.92))
 	_btn("Close", Vector3(0.36, 0.22, -0.14), Vector2(0.11, 0.045), func(): game_finished.emit(1 if _done else 0), Color(0.55, 0.18, 0.22, 0.92))
 
-
+# Make flat material
 func _mat(col: Color, alpha := false, add := false) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -92,7 +95,7 @@ func _mat(col: Color, alpha := false, add := false) -> StandardMaterial3D:
 	m.albedo_color = col
 	return m
 
-
+# Make sphere shape
 func _sphere(r: float, mat: Material) -> MeshInstance3D:
 	var m := MeshInstance3D.new()
 	var s := SphereMesh.new()
@@ -102,14 +105,14 @@ func _sphere(r: float, mat: Material) -> MeshInstance3D:
 	m.material_override = mat
 	return m
 
-
+# Use planet model from main scene
 func _body(body_name: String, r: float, fallback: Color) -> Node3D:
 	for n in get_tree().get_nodes_in_group("selectable"):
 		if "data" in n and n.data is Dictionary and String(n.data.get("name", "")).to_lower() == body_name:
 			return Planet.make_sphere(r, n.data)
 	return _sphere(r, _mat(fallback))
 
-
+# Make text label
 func _label(pos: Vector3, size: int, px: float, w: float, col := Color.WHITE) -> Label3D:
 	var l := Label3D.new()
 	l.position = pos
@@ -122,7 +125,7 @@ func _label(pos: Vector3, size: int, px: float, w: float, col := Color.WHITE) ->
 	add_child(l)
 	return l
 
-
+# Make clickable button
 func _btn(txt: String, pos: Vector3, size: Vector2, cb: Callable, col := Color(0.15, 0.35, 0.65, 0.92)) -> VRButton:
 	var b := VRButton.new()
 	b.position = pos
@@ -131,13 +134,13 @@ func _btn(txt: String, pos: Vector3, size: Vector2, cb: Callable, col := Color(0
 	b.pressed.connect(cb)
 	return b
 
-
+# Raise core temperature
 func _heat() -> void:
 	if not _done:
 		_temp = mini(_temp + 4, TARGET)
 		_sync(true)
 
-
+# Pull H atoms into the sun
 func _hit_atom(idx: int) -> void:
 	if _done or _atom_fused[idx]:
 		return
@@ -168,7 +171,7 @@ func _hit_atom(idx: int) -> void:
 		_done = true
 	_sync(true)
 
-
+# Update sun brightness and glow
 func _sync(pulse: bool) -> void:
 	var t := float(_temp) / TARGET
 	var gmat := _glow.material_override as StandardMaterial3D
@@ -181,6 +184,7 @@ func _sync(pulse: bool) -> void:
 		tw.tween_property(_sun, "scale", Vector3.ONE * 1.15, 0.1)
 		tw.tween_property(_sun, "scale", Vector3.ONE * lerpf(0.88, 1.06, t), 0.18)
 
+	# Instructions
 	if _done:
 		_title.text = "Fusion Complete: 4 H -> 1 He"
 		_lesson.text = "Four Hydrogen nuclei fused into one Helium nucleus. The leftover mass is turned into energy which gives us the heat and light."
@@ -195,7 +199,7 @@ func _sync(pulse: bool) -> void:
 		_lesson.text = "Hydrogen protons carry positive charges and push apart. Gravity and 15M °C heat force them to move fast enough to collide and fuse."
 		_status.text = "Step 1: Click Heat Core until it reaches 15M °C."
 
-
+# Close game if finished, else reset back to start
 func _action() -> void:
 	if _done:
 		game_finished.emit(1)

@@ -10,7 +10,7 @@ var _looking := false
 var _yaw := 0.0
 var _pitch := 0.0
 
-
+# Add light and set up desktop camera
 func _ready() -> void:
 	var light := DirectionalLight3D.new()
 	light.rotation_degrees = Vector3(-35, 30, 0)
@@ -25,7 +25,7 @@ func _ready() -> void:
 	_yaw = _cam.rotation.y
 	_pitch = _cam.rotation.x
 
-
+# Move camera with WASD
 func _process(delta: float) -> void:
 	if _cam == null:
 		return
@@ -45,7 +45,7 @@ func _process(delta: float) -> void:
 		var move := (basis.x * input_dir.x + basis.z * input_dir.y).normalized()
 		_cam.global_position += move * MOVE_SPEED * delta
 
-
+# Shoot a ray from the mouse cursor to highlight
 func _physics_process(_delta: float) -> void:
 	if _cam == null or _looking:
 		return
@@ -66,7 +66,7 @@ func _physics_process(_delta: float) -> void:
 		if _hovered and _hovered.has_method("set_hovered"):
 			_hovered.set_hovered(true)
 
-
+# Left click to select, hold right click to look around
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_RIGHT:

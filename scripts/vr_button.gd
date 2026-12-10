@@ -10,7 +10,7 @@ var _material: StandardMaterial3D
 var _label: Label3D
 var _tween: Tween
 
-
+# Create coloured button panel, text label, cllickable box
 func setup(text_value: String, size := Vector2(0.38, 0.055), color := Color(0.15, 0.35, 0.65, 0.92)) -> void:
 	_base_color = color
 	add_to_group("selectable")
@@ -44,12 +44,12 @@ func setup(text_value: String, size := Vector2(0.38, 0.055), color := Color(0.15
 	collision.shape = shape
 	add_child(collision)
 
-
+# Change text on button
 func set_text(text_value: String) -> void:
 	if _label:
 		_label.text = text_value
 
-
+# Highlight button when hovered
 func set_hovered(hovered: bool) -> void:
 	if _material == null:
 		return
@@ -60,6 +60,6 @@ func set_hovered(hovered: bool) -> void:
 	_tween.tween_property(self, "scale", target_scale, 0.12)
 	_material.albedo_color = _hover_color if hovered else _base_color
 
-
+# Press signal when click or pinched
 func on_selected() -> void:
 	pressed.emit()

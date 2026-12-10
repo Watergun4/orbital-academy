@@ -8,11 +8,9 @@ signal minigame_ended(planet_name: String, score: int)
 const MINIGAME_SCRIPTS := {
 	"Moon": "res://scripts/minigame_moon.gd",
 	"Venus": "res://scripts/venus_game.gd",
-<<<<<<< HEAD
 	"Earth": "res://scripts/earth_game.gd",
-=======
 	"Sun": "res://scripts/minigame_sun.gd",
->>>>>>> e59591f9a88968d2431cee34c7391da98182bedf
+	"Saturn": "res://scripts/minigame_saturn.gd",
 }
 
 # Distance in front of the player (matches VR and desktop camera)
@@ -22,11 +20,11 @@ var active_game: Node3D = null
 var active_planet: String = ""
 var _saved_collision_layers: Dictionary = {}
 
-
+# Add manager to group
 func _ready() -> void:
 	add_to_group("minigame_manager")
 
-
+# Load planet mini game in front of player
 func start_minigame(planet_name: String) -> void:
 	if active_game != null:
 		close_minigame()
@@ -55,7 +53,7 @@ func start_minigame(planet_name: String) -> void:
 	minigame_started.emit(planet_name)
 	print("[MiniGameManager] Started mini-game for: ", planet_name)
 
-
+# Close the mini game
 func close_minigame() -> void:
 	if active_game != null:
 		var finished_planet := active_planet
@@ -65,7 +63,7 @@ func close_minigame() -> void:
 		_set_background_active(true)
 		minigame_ended.emit(finished_planet, 0)
 
-
+# Delete the mini game
 func _on_game_finished(score: int) -> void:
 	var finished_planet := active_planet
 	if active_game != null:
@@ -75,7 +73,7 @@ func _on_game_finished(score: int) -> void:
 	_set_background_active(true)
 	minigame_ended.emit(finished_planet, score)
 
-
+# Hide and show the main solar system when playing
 func _set_background_active(active: bool) -> void:
 	var scene_root := get_parent()
 	if scene_root == null:
@@ -91,7 +89,7 @@ func _set_background_active(active: bool) -> void:
 	if active:
 		_saved_collision_layers.clear()
 
-
+# Turn off clicks on the hidden planets
 func _toggle_area_collisions(node: Node, active: bool) -> void:
 	if node is Area3D:
 		var area := node as Area3D
