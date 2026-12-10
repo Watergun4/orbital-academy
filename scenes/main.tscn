@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://7fg0hnm2wds2" path="res://assets/audio/space_ambience.ogg" id="5_tefeu"]
 [ext_resource type="Script" uid="uid://bw13fdsly7bu1" path="res://scripts/ambient_music.gd" id="6_o6xl0"]
 [ext_resource type="Script" uid="uid://bli8eyydx2v5l" path="res://scripts/mini_game_manager.gd" id="7_o6xl0"]
+[ext_resource type="Script" uid="uid://bcqep1e14y8y" path="res://scripts/quiz_launcher.gd" id="8_tipki"]
 
 [sub_resource type="Environment" id="Environment_fywmd"]
 
@@ -72,3 +73,7 @@ script = ExtResource("6_o6xl0")
 
 [node name="MiniGameManager" type="Node3D" parent="." unique_id=74103537]
 script = ExtResource("7_o6xl0")
+
+[node name="QuizLauncher" type="Node3D" parent="." unique_id=648411503]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -0.55, 1.4, -0.7)
+script = ExtResource("8_tipki")

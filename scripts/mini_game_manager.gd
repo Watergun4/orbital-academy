@@ -16,6 +16,7 @@ const MINIGAME_SCRIPTS := {
 	"Mercury": "res://scripts/mercury_game.gd",
 	"Uranus": "res://scripts/uranus_game.gd",
 	"Neptune": "res://scripts/neptune_game.gd",
+	"Quiz": "res://scripts/quiz.gd",
 }
 
 # Distance in front of the player (matches VR and desktop camera)
@@ -84,7 +85,7 @@ func _set_background_active(active: bool) -> void:
 	if scene_root == null:
 		return
 
-	for node_name in ["SolarSystem", "PlanetInspector","Title"]:
+	for node_name in ["SolarSystem", "PlanetInspector","Title", "QuizLauncher"]:
 		var target := scene_root.find_child(node_name, true, false)
 		if target:
 			if target is Node3D:
