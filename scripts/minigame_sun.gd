@@ -82,7 +82,6 @@ func _build() -> void:
 
 	_btn("Heat Core (+4M °C)", Vector3(-0.18, -0.20, -0.14), Vector2(0.25, 0.052), _heat)
 	_action_btn = _btn("Reset Core", Vector3(0.21, -0.20, -0.14), Vector2(0.24, 0.052), _action, Color(0.25, 0.28, 0.38, 0.92))
-	_btn("Close", Vector3(0.36, 0.22, -0.14), Vector2(0.11, 0.045), func(): game_finished.emit(1 if _done else 0), Color(0.55, 0.18, 0.22, 0.92))
 
 # Make flat material
 func _mat(col: Color, alpha := false, add := false) -> StandardMaterial3D:

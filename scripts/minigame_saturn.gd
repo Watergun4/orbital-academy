@@ -74,7 +74,6 @@ func _build() -> void:
 	_btn("Earth", Vector3(-0.27, -0.16, -0.14), Vector2(0.082, 0.048), _drop.bind("earth", Color(0.2, 0.55, 0.95)))
 	_btn("Mars", Vector3(-0.18, -0.16, -0.14), Vector2(0.082, 0.048), _drop.bind("mars", Color(0.88, 0.35, 0.22)))
 	_btn("Saturn", Vector3(-0.09, -0.16, -0.14), Vector2(0.082, 0.048), _drop.bind("saturn", Color(0.92, 0.80, 0.52)))
-	_btn("Close", Vector3(0.36, 0.22, -0.14), Vector2(0.11, 0.045), func(): game_finished.emit(1 if _done else 0), Color(0.55, 0.18, 0.22, 0.92))
 
 
 # Make flat material

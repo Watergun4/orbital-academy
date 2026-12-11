@@ -101,10 +101,6 @@ func _build() -> void:
 		Color(0.16, 0.52, 0.32, 0.95))
 	_next_button.pressed.connect(_on_next)
 
-	var close := _button("Close", Vector3(0.33, 0.24, -0.14), Vector2(0.11, 0.045),
-		Color(0.55, 0.18, 0.22, 0.92))
-	close.pressed.connect(func(): game_finished.emit(_score))
-
 	_sound = AudioStreamPlayer3D.new()
 	add_child(_sound)
 

@@ -71,7 +71,6 @@ func _build() -> void:
 	_btn("< Move Sun", Vector3(-0.13, -0.18, -0.14), Vector2(0.22, 0.052), func(): _step_by(1))
 	_btn("Move Sun >", Vector3(0.13, -0.18, -0.14), Vector2(0.22, 0.052), func(): _step_by(-1))
 	_check_btn = _btn("Check Phase", Vector3(0, -0.25, -0.14), Vector2(0.26, 0.055), _check, Color(0.16, 0.52, 0.32, 0.95))
-	_btn("Close", Vector3(0.26, 0.23, -0.14), Vector2(0.11, 0.045), func(): game_finished.emit(_round), Color(0.55, 0.18, 0.22, 0.92))
 
 # Make flat material
 func _mat(col: Color, alpha := false) -> StandardMaterial3D:

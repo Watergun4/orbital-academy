@@ -50,7 +50,8 @@ func start_minigame(planet_name: String) -> void:
 	active_game.set_script(game_script)
 	active_game.position = spawn_offset
 	add_child(active_game)
-
+	_add_close_button(active_game)
+	Sfx.play("open")
 	active_planet = planet_name
 	if active_game.has_signal("game_finished"):
 		active_game.connect("game_finished", _on_game_finished)
@@ -71,6 +72,7 @@ func close_minigame() -> void:
 
 # Delete the mini game
 func _on_game_finished(score: int) -> void:
+	Sfx.play("complete")
 	var finished_planet := active_planet
 	if active_game != null:
 		active_game.queue_free()
@@ -85,7 +87,7 @@ func _set_background_active(active: bool) -> void:
 	if scene_root == null:
 		return
 
-	for node_name in ["SolarSystem", "PlanetInspector","Title", "QuizLauncher"]:
+	for node_name in ["SolarSystem", "PlanetInspector", "Title", "QuizLauncher"]:
 		var target := scene_root.find_child(node_name, true, false)
 		if target:
 			if target is Node3D:
@@ -107,3 +109,11 @@ func _toggle_area_collisions(node: Node, active: bool) -> void:
 
 	for child in node.get_children():
 		_toggle_area_collisions(child, active)
+
+# Every mini game and the quiz get the same small X in the top-right corner to leave early
+func _add_close_button(game: Node3D) -> void:
+	var button := VRButton.new()
+	button.position = Vector3(0.45, 0.36, 0.03)
+	game.add_child(button)
+	button.setup("X", Vector2(0.06, 0.06), Color(0.55, 0.18, 0.22, 0.92))
+	button.pressed.connect(close_minigame)
