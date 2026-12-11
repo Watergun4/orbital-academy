@@ -16,7 +16,9 @@ func _ready() -> void:
 
 func _on_node_added(node: Node) -> void:
 	if node is VRButton:
-		node.pressed.connect(play.bind("select"))
+		if node.has_meta("silent"):
+			return   # buttons marked silent play their own sounds instead
+		node.pressed.connect(play.bind("select", -17.0))
 
 
 func play(sound_name: String, volume_db := 0.0) -> void:

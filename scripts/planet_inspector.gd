@@ -43,7 +43,6 @@ func _ready() -> void:
 	panel_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	panel_material.albedo_color = Color(0.05, 0.05, 0.12, 0.8)
 	panel_material.render_priority = -1   # always draw the panel behind the text
-	
 	_panel = MeshInstance3D.new()
 	_panel.mesh = _panel_mesh
 	_panel.material_override = panel_material
@@ -61,11 +60,11 @@ func _ready() -> void:
 	add_child(_voice)
 	_sfx = AudioStreamPlayer3D.new()
 	add_child(_sfx)
+	_sfx.volume_db = -17.0   # match the quieter button clicks
 
 	# The mini game manager shows this again after games; stay hidden if nothing was selected yet
 	visibility_changed.connect(_on_visibility_changed)
 	visible = false
-
 
 func _process(delta: float) -> void:
 	if _model:
@@ -73,8 +72,8 @@ func _process(delta: float) -> void:
 
 
 func inspect(data: Dictionary) -> void:
+	_current_name = data.name   # set first, so the panel doesn't hide itself again
 	visible = true
-	_current_name = data.name
 
 	# Replace the old model with a big copy of the new planet, with a pop-in
 	if _model:

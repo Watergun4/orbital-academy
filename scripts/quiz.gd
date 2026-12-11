@@ -93,7 +93,7 @@ func _build() -> void:
 
 	# Three answer buttons stacked vertically
 	for i in 3:
-		var button := _button("", Vector3(0, 0.05 - i * 0.07, -0.14), Vector2(0.55, 0.055))
+		var button := _button("", Vector3(0, 0.05 - i * 0.07, -0.14), Vector2(0.55, 0.055), Color(0.15, 0.35, 0.65, 0.92), true)
 		button.pressed.connect(_on_answer.bind(i))
 		_answer_buttons.append(button)
 
@@ -196,9 +196,12 @@ func _label(pos: Vector3, size: int, px: float, col := Color.WHITE) -> Label3D:
 	return label
 
 
-func _button(words: String, pos: Vector3, size: Vector2, col := Color(0.15, 0.35, 0.65, 0.92)) -> VRButton:
+func _button(words: String, pos: Vector3, size: Vector2, col := Color(0.15, 0.35, 0.65, 0.92), silent := false) -> VRButton:
 	var button := VRButton.new()
+	if silent:
+		button.set_meta("silent", true)   # no click sound; correct/wrong plays instead
 	button.position = pos
 	add_child(button)
 	button.setup(words, size, col)
 	return button
+	
